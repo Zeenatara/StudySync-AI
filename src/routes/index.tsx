@@ -46,33 +46,33 @@ const navLinks = [
 const features = [
   {
     icon: Video,
-    title: "Study rooms, not meetings",
-    body: "Camera tiles sit beside the work — no more screen-sharing a document everyone squints at.",
-  },
-  {
-    icon: PenTool,
-    title: "Shared whiteboard",
-    body: "Sketch derivations, diagrams and proofs together with an infinite canvas per room.",
-  },
-  {
-    icon: Code2,
-    title: "Collaborative code pad",
-    body: "Solve problems side by side with syntax highlighting and a run-output panel.",
+    title: "Smart Study Rooms",
+    body: "Focused rooms designed specifically for collaborative learning.",
   },
   {
     icon: Sparkles,
-    title: "AI study assistant",
-    body: "Ask for a hint instead of an answer, generate flashcards, or rephrase a concept mid-session.",
+    title: "AI Study Assistant",
+    body: "Summarizes sessions and identifies topics that need revision.",
+  },
+  {
+    icon: Code2,
+    title: "Collaborative Workspace",
+    body: "Code editor, whiteboard, notes, and chat inside the same room.",
   },
   {
     icon: Timer,
-    title: "Focus timers & goals",
-    body: "Room-wide pomodoro, silent mode and per-session goals that everyone can see.",
+    title: "Focus Mode",
+    body: "Reduce distractions and study together silently.",
   },
   {
     icon: BarChart3,
-    title: "Productivity tracking",
-    body: "Focus hours, subject split and streaks — so your study time is measurable, not vibes.",
+    title: "Session Intelligence",
+    body: "Track study time, topics discussed, goals, and progress.",
+  },
+  {
+    icon: Users,
+    title: "Study Partner Discovery",
+    body: "Find students studying similar subjects.",
   },
 ];
 
