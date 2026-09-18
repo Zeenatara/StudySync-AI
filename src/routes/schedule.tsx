@@ -54,8 +54,10 @@ function SchedulePage() {
               <div key={d} className="rounded-xl border border-border bg-elevated p-3">
                 <p className="text-xs font-semibold text-subtle">{d}</p>
                 <div className="mt-3 space-y-2">
-                  {blocks[d].length === 0 && <p className="text-[11px] text-subtle">Free</p>}
-                  {blocks[d].map((b) => (
+                  {(blocks[d] ?? []).length === 0 && (
+                    <p className="text-[11px] text-subtle">Free</p>
+                  )}
+                  {(blocks[d] ?? []).map((b) => (
                     <div
                       key={b.label}
                       className={cn(

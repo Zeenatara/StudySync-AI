@@ -55,7 +55,7 @@ const tabs: { id: Panel; label: string; icon: typeof Mic }[] = [
 
 function SessionPage() {
   const { sessionId } = Route.useParams();
-  const room = rooms.find((r) => r.id === sessionId) ?? rooms[0];
+  const room = rooms.find((r) => r.id === sessionId) ?? rooms[0]!;
   const [panel, setPanel] = useState<Panel>("chat");
   const [micOn, setMicOn] = useState(true);
   const [camOn, setCamOn] = useState(true);
