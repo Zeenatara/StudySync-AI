@@ -28,9 +28,32 @@ export function AuthLayout({
           ← Back to home
         </Link>
       </div>
-      <div className="bg-hero-glow relative hidden border-l border-border bg-surface p-12 lg:flex lg:flex-col lg:justify-center">
-        <h2 className="max-w-sm font-display text-3xl leading-tight font-bold">
-          Your study group, <span className="text-gradient-ai">with a memory</span>.
+      <div className="bg-hero-glow relative hidden overflow-hidden border-l border-border bg-surface p-12 lg:flex lg:flex-col lg:justify-center">
+        <svg
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 size-full opacity-[0.18]"
+          viewBox="0 0 400 600"
+          preserveAspectRatio="none"
+        >
+          <g stroke="var(--secondary)" strokeWidth="0.7" fill="none">
+            <path d="M40 90 L180 160 L320 70 M180 160 L150 330 L330 300 M150 330 L60 470 L250 520 L330 300" />
+          </g>
+          <g fill="var(--primary)">
+            {[
+              [40, 90],
+              [180, 160],
+              [320, 70],
+              [150, 330],
+              [330, 300],
+              [60, 470],
+              [250, 520],
+            ].map(([x, y]) => (
+              <circle key={`${x}-${y}`} cx={x} cy={y} r="3.5" />
+            ))}
+          </g>
+        </svg>
+        <h2 className="relative max-w-sm font-display text-3xl leading-tight font-bold">
+          Your <span className="text-gradient-ai">study room</span> is waiting.
         </h2>
         <div className="mt-8 space-y-4">
           {[
