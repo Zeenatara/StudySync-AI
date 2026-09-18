@@ -83,18 +83,18 @@ function AnalyticsPage() {
               <AreaChart data={focusTrend}>
                 <defs>
                   <linearGradient id="hoursFill" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="hsl(var(--primary))" stopOpacity={0.5} />
-                    <stop offset="100%" stopColor="hsl(var(--primary))" stopOpacity={0} />
+                    <stop offset="0%" stopColor="var(--primary)" stopOpacity={0.5} />
+                    <stop offset="100%" stopColor="var(--primary)" stopOpacity={0} />
                   </linearGradient>
                 </defs>
-                <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" vertical={false} />
+                <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" vertical={false} />
                 <XAxis dataKey="day" tickLine={false} axisLine={false} fontSize={12} />
                 <YAxis tickLine={false} axisLine={false} fontSize={12} width={28} />
                 <Tooltip content={<ChartTooltip />} />
                 <Area
                   type="monotone"
                   dataKey="hours"
-                  stroke="hsl(var(--primary))"
+                  stroke="var(--primary)"
                   strokeWidth={2}
                   fill="url(#hoursFill)"
                 />
@@ -109,11 +109,11 @@ function AnalyticsPage() {
           <div className="mt-4 h-64">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={subjectSplit}>
-                <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" vertical={false} />
+                <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" vertical={false} />
                 <XAxis dataKey="subject" tickLine={false} axisLine={false} fontSize={11} />
                 <YAxis tickLine={false} axisLine={false} fontSize={12} width={28} />
-                <Tooltip content={<ChartTooltip />} cursor={{ fill: "hsl(var(--muted)/0.2)" }} />
-                <Bar dataKey="hours" radius={[6, 6, 0, 0]} fill="hsl(var(--secondary))" />
+                <Tooltip content={<ChartTooltip />} cursor={{ fill: "color-mix(in oklab, var(--muted) 30%, transparent)" }} />
+                <Bar dataKey="hours" radius={[6, 6, 0, 0]} fill="var(--secondary)" />
               </BarChart>
             </ResponsiveContainer>
           </div>
