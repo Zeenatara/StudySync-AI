@@ -119,7 +119,13 @@ function RoomsPage() {
   );
 }
 
-export function StatusPill({ status, startsIn }: { status: string; startsIn?: string }) {
+export function StatusPill({
+  status,
+  startsIn,
+}: {
+  status: string;
+  startsIn?: string | undefined;
+}) {
   if (status === "live")
     return (
       <span className="flex items-center gap-1.5 rounded-full bg-success/15 px-2.5 py-1 text-[11px] font-semibold text-success">
