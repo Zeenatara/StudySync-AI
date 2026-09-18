@@ -177,25 +177,25 @@ function Landing() {
           <h1 className="mt-6 max-w-3xl font-display text-[40px] leading-[1.1] font-extrabold sm:text-6xl">
             Study together.
             <br />
-            <span className="text-gradient-ai">Actually get somewhere.</span>
+            <span className="text-gradient-ai">Think better.</span>
           </h1>
           <p className="mt-5 max-w-xl text-[15px] leading-relaxed text-muted-foreground">
-            StudySync is a video workspace built for students — shared whiteboard, code pad, focus
-            timers and an AI assistant that summarises what your group covered.
+            StudySync brings video collaboration, shared study tools, and AI-powered learning
+            insights into one focused workspace.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link
-              to="/signup"
+              to="/rooms"
               className="inline-flex items-center gap-2 rounded-xl bg-gradient-ai px-5 py-3 text-sm font-semibold text-primary-foreground transition-all duration-200 hover:opacity-90 active:scale-[0.98]"
             >
-              Start studying free <ArrowRight className="size-4" />
+              Start a Study Room <ArrowRight className="size-4" />
             </Link>
-            <Link
-              to="/rooms"
+            <a
+              href="#features"
               className="inline-flex items-center gap-2 rounded-xl border border-border bg-card px-5 py-3 text-sm font-semibold transition-all duration-200 hover:border-primary/50"
             >
-              Browse live rooms
-            </Link>
+              Explore Features
+            </a>
           </div>
           <div className="mt-10 flex flex-wrap gap-x-8 gap-y-3 text-[13px] text-muted-foreground">
             {["No card required", "Works on campus Wi-Fi", "Free for study groups of 4"].map(
@@ -207,23 +207,62 @@ function Landing() {
             )}
           </div>
 
-          {/* Preview mock */}
+          {/* Hero workspace mock */}
           <div className="mt-14 rounded-2xl border border-border bg-surface p-3 shadow-[var(--shadow-lift)]">
-            <div className="grid gap-3 lg:grid-cols-[2fr_1fr]">
-              <div className="grid grid-cols-2 gap-3">
-                {["AM", "ZA", "PK", "MS"].map((i, idx) => (
-                  <div
-                    key={i}
-                    className={cn(
-                      "flex aspect-video items-center justify-center rounded-xl border border-border bg-card",
-                      idx === 0 && "border-secondary/60",
-                    )}
+            <div className="flex items-center justify-between px-2 py-2">
+              <div className="flex items-center gap-2 text-[13px] font-semibold">
+                <span className="size-2 rounded-full bg-danger" />
+                DSA Grind Night · live
+              </div>
+              <div className="flex items-center -space-x-2">
+                {["AM", "ZA", "PK", "MS", "+3"].map((p) => (
+                  <span
+                    key={p}
+                    className="flex size-7 items-center justify-center rounded-full border border-surface bg-elevated text-[10px] font-bold text-muted-foreground"
                   >
-                    <span className="flex size-12 items-center justify-center rounded-full bg-elevated font-display font-bold text-muted-foreground">
-                      {i}
-                    </span>
-                  </div>
+                    {p}
+                  </span>
                 ))}
+              </div>
+            </div>
+            <div className="grid gap-3 lg:grid-cols-[2fr_1fr]">
+              <div className="space-y-3">
+                <div className="grid grid-cols-3 gap-3">
+                  {["AM", "ZA", "PK"].map((i, idx) => (
+                    <div
+                      key={i}
+                      className={cn(
+                        "relative flex aspect-video items-center justify-center rounded-xl border border-border bg-card",
+                        idx === 0 && "border-secondary/60",
+                      )}
+                    >
+                      <span className="flex size-11 items-center justify-center rounded-full bg-elevated font-display font-bold text-muted-foreground">
+                        {i}
+                      </span>
+                      {idx === 0 && (
+                        <span className="absolute bottom-2 left-2 rounded-md bg-background/80 px-1.5 py-0.5 text-[10px] font-medium text-secondary">
+                          speaking
+                        </span>
+                      )}
+                    </div>
+                  ))}
+                </div>
+                <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-card p-4">
+                  <div className="flex items-center gap-3">
+                    <Timer className="size-5 text-warning" />
+                    <div>
+                      <p className="text-xs text-subtle">Focus timer</p>
+                      <p className="font-display text-xl font-bold">24:18</p>
+                    </div>
+                  </div>
+                  <div className="min-w-[180px] flex-1">
+                    <p className="text-xs text-subtle">Current study goal</p>
+                    <p className="mt-0.5 text-[13px] font-medium">Finish graph problem set</p>
+                    <div className="mt-2 h-1.5 rounded-full bg-elevated">
+                      <div className="h-full w-3/4 rounded-full bg-gradient-ai" />
+                    </div>
+                  </div>
+                </div>
               </div>
               <div className="rounded-xl border border-border bg-card p-4">
                 <div className="flex items-center gap-2 text-[13px] font-semibold">
@@ -234,13 +273,9 @@ function Landing() {
                     Hint: relax edges only when the heap pops a finalised node.
                   </p>
                   <p className="rounded-lg bg-elevated p-3">3 of 4 problems solved · 42 min left</p>
-                </div>
-                <div className="mt-4 rounded-lg border border-border p-3">
-                  <p className="text-xs text-subtle">Room goal</p>
-                  <p className="mt-1 text-[13px] font-medium">Finish graph problem set</p>
-                  <div className="mt-2 h-1.5 rounded-full bg-elevated">
-                    <div className="h-full w-3/4 rounded-full bg-gradient-ai" />
-                  </div>
+                  <p className="rounded-lg bg-elevated p-3">
+                    Revise later: negative-weight edges, Bellman-Ford.
+                  </p>
                 </div>
               </div>
             </div>
