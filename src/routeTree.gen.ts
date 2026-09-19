@@ -19,6 +19,7 @@ import { Route as ProfileRouteImport } from './routes/profile'
 import { Route as ScheduleRouteImport } from './routes/schedule'
 import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as SignupRouteImport } from './routes/signup'
+import { Route as StudyPlanRouteImport } from './routes/study-plan'
 import { Route as RoomsIndexRouteImport } from './routes/rooms/index'
 import { Route as RoomsRoomIdRouteImport } from './routes/rooms/$roomId'
 import { Route as SessionSessionIdRouteImport } from './routes/session/$sessionId'
@@ -73,6 +74,11 @@ const SignupRoute = SignupRouteImport.update({
   path: '/signup',
   getParentRoute: () => rootRouteImport,
 } as any)
+const StudyPlanRoute = StudyPlanRouteImport.update({
+  id: '/study-plan',
+  path: '/study-plan',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const RoomsIndexRoute = RoomsIndexRouteImport.update({
   id: '/rooms/',
   path: '/rooms/',
@@ -100,6 +106,7 @@ export interface FileRoutesByFullPath {
   '/schedule': typeof ScheduleRoute
   '/settings': typeof SettingsRoute
   '/signup': typeof SignupRoute
+  '/study-plan': typeof StudyPlanRoute
   '/rooms/$roomId': typeof RoomsRoomIdRoute
   '/session/$sessionId': typeof SessionSessionIdRoute
   '/rooms/': typeof RoomsIndexRoute
@@ -115,6 +122,7 @@ export interface FileRoutesByTo {
   '/schedule': typeof ScheduleRoute
   '/settings': typeof SettingsRoute
   '/signup': typeof SignupRoute
+  '/study-plan': typeof StudyPlanRoute
   '/rooms/$roomId': typeof RoomsRoomIdRoute
   '/session/$sessionId': typeof SessionSessionIdRoute
   '/rooms': typeof RoomsIndexRoute
@@ -131,6 +139,7 @@ export interface FileRoutesById {
   '/schedule': typeof ScheduleRoute
   '/settings': typeof SettingsRoute
   '/signup': typeof SignupRoute
+  '/study-plan': typeof StudyPlanRoute
   '/rooms/$roomId': typeof RoomsRoomIdRoute
   '/session/$sessionId': typeof SessionSessionIdRoute
   '/rooms/': typeof RoomsIndexRoute
@@ -148,6 +157,7 @@ export interface FileRouteTypes {
     | '/schedule'
     | '/settings'
     | '/signup'
+    | '/study-plan'
     | '/rooms/$roomId'
     | '/session/$sessionId'
     | '/rooms/'
@@ -163,6 +173,7 @@ export interface FileRouteTypes {
     | '/schedule'
     | '/settings'
     | '/signup'
+    | '/study-plan'
     | '/rooms/$roomId'
     | '/session/$sessionId'
     | '/rooms'
@@ -178,6 +189,7 @@ export interface FileRouteTypes {
     | '/schedule'
     | '/settings'
     | '/signup'
+    | '/study-plan'
     | '/rooms/$roomId'
     | '/session/$sessionId'
     | '/rooms/'
@@ -194,6 +206,7 @@ export interface RootRouteChildren {
   ScheduleRoute: typeof ScheduleRoute
   SettingsRoute: typeof SettingsRoute
   SignupRoute: typeof SignupRoute
+  StudyPlanRoute: typeof StudyPlanRoute
   RoomsRoomIdRoute: typeof RoomsRoomIdRoute
   SessionSessionIdRoute: typeof SessionSessionIdRoute
   RoomsIndexRoute: typeof RoomsIndexRoute
@@ -271,6 +284,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SignupRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/study-plan': {
+      id: '/study-plan'
+      path: '/study-plan'
+      fullPath: '/study-plan'
+      preLoaderRoute: typeof StudyPlanRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/rooms/': {
       id: '/rooms/'
       path: '/rooms'
@@ -306,6 +326,7 @@ const rootRouteChildren: RootRouteChildren = {
   ScheduleRoute: ScheduleRoute,
   SettingsRoute: SettingsRoute,
   SignupRoute: SignupRoute,
+  StudyPlanRoute: StudyPlanRoute,
   RoomsRoomIdRoute: RoomsRoomIdRoute,
   SessionSessionIdRoute: SessionSessionIdRoute,
   RoomsIndexRoute: RoomsIndexRoute,

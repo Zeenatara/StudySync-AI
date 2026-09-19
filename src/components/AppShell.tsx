@@ -11,6 +11,7 @@ import {
   Bell,
   Search,
   Flame,
+  Sparkles,
 } from "lucide-react";
 import { Logo } from "@/components/Logo";
 import { currentUser } from "@/data/mock";
@@ -20,6 +21,7 @@ const nav = [
   { to: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
   { to: "/rooms", label: "Study rooms", icon: Video },
   { to: "/schedule", label: "Schedule", icon: CalendarDays },
+  { to: "/study-plan", label: "AI study plan", icon: Sparkles },
   { to: "/discover", label: "Discover", icon: Compass },
   { to: "/analytics", label: "Analytics", icon: BarChart3 },
 ] as const;

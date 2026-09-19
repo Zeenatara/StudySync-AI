@@ -46,12 +46,13 @@ function SchedulePage() {
         </button>
       }
     >
-      <div className="grid gap-4 lg:grid-cols-[2fr_1fr]">
+      <div className="grid items-start gap-4 xl:grid-cols-[minmax(0,2.4fr)_minmax(0,1fr)]">
         <section className="surface-card p-5">
           <h2 className="font-display text-lg font-bold">This week</h2>
-          <div className="mt-4 grid gap-3 sm:grid-cols-7">
+          <div className="mt-4 grid gap-3 grid-cols-2 sm:grid-cols-4 xl:grid-cols-7">
             {days.map((d) => (
-              <div key={d} className="rounded-xl border border-border bg-elevated p-3">
+              <div key={d} className="min-h-40 rounded-xl border border-border bg-elevated p-3">
+
                 <p className="text-xs font-semibold text-subtle">{d}</p>
                 <div className="mt-3 space-y-2">
                   {(blocks[d] ?? []).length === 0 && (
