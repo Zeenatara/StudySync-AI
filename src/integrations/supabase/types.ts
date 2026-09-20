@@ -14,7 +14,278 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      messages: {
+        Row: {
+          author_name: string
+          body: string
+          created_at: string
+          id: string
+          room_id: string
+          user_id: string
+        }
+        Insert: {
+          author_name?: string
+          body: string
+          created_at?: string
+          id?: string
+          room_id: string
+          user_id: string
+        }
+        Update: {
+          author_name?: string
+          body?: string
+          created_at?: string
+          id?: string
+          room_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "messages_room_id_fkey"
+            columns: ["room_id"]
+            isOneToOne: false
+            referencedRelation: "rooms"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      profiles: {
+        Row: {
+          created_at: string
+          education_level: string | null
+          full_name: string
+          goals: string[]
+          handle: string | null
+          id: string
+          initials: string
+          interests: string[]
+          major: string | null
+          streak: number
+          study_times: string[]
+          university: string | null
+          updated_at: string
+          year: string | null
+        }
+        Insert: {
+          created_at?: string
+          education_level?: string | null
+          full_name?: string
+          goals?: string[]
+          handle?: string | null
+          id: string
+          initials?: string
+          interests?: string[]
+          major?: string | null
+          streak?: number
+          study_times?: string[]
+          university?: string | null
+          updated_at?: string
+          year?: string | null
+        }
+        Update: {
+          created_at?: string
+          education_level?: string | null
+          full_name?: string
+          goals?: string[]
+          handle?: string | null
+          id?: string
+          initials?: string
+          interests?: string[]
+          major?: string | null
+          streak?: number
+          study_times?: string[]
+          university?: string | null
+          updated_at?: string
+          year?: string | null
+        }
+        Relationships: []
+      }
+      room_members: {
+        Row: {
+          camera: boolean
+          display_name: string
+          hand_raised: boolean
+          id: string
+          initials: string
+          joined_at: string
+          left_at: string | null
+          muted: boolean
+          role: string
+          room_id: string
+          user_id: string
+        }
+        Insert: {
+          camera?: boolean
+          display_name?: string
+          hand_raised?: boolean
+          id?: string
+          initials?: string
+          joined_at?: string
+          left_at?: string | null
+          muted?: boolean
+          role?: string
+          room_id: string
+          user_id: string
+        }
+        Update: {
+          camera?: boolean
+          display_name?: string
+          hand_raised?: boolean
+          id?: string
+          initials?: string
+          joined_at?: string
+          left_at?: string | null
+          muted?: boolean
+          role?: string
+          room_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "room_members_room_id_fkey"
+            columns: ["room_id"]
+            isOneToOne: false
+            referencedRelation: "rooms"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      room_state: {
+        Row: {
+          code: string
+          goal: string
+          goal_progress: number
+          language: string
+          room_id: string
+          updated_at: string
+          updated_by: string | null
+          whiteboard_note: string
+        }
+        Insert: {
+          code?: string
+          goal?: string
+          goal_progress?: number
+          language?: string
+          room_id: string
+          updated_at?: string
+          updated_by?: string | null
+          whiteboard_note?: string
+        }
+        Update: {
+          code?: string
+          goal?: string
+          goal_progress?: number
+          language?: string
+          room_id?: string
+          updated_at?: string
+          updated_by?: string | null
+          whiteboard_note?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "room_state_room_id_fkey"
+            columns: ["room_id"]
+            isOneToOne: true
+            referencedRelation: "rooms"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      rooms: {
+        Row: {
+          capacity: number
+          created_at: string
+          focus_score: number
+          host_id: string | null
+          host_name: string
+          id: string
+          name: string
+          slug: string
+          starts_at: string | null
+          status: string
+          subject: string
+          tags: string[]
+          topic: string
+          updated_at: string
+        }
+        Insert: {
+          capacity?: number
+          created_at?: string
+          focus_score?: number
+          host_id?: string | null
+          host_name?: string
+          id?: string
+          name: string
+          slug: string
+          starts_at?: string | null
+          status?: string
+          subject?: string
+          tags?: string[]
+          topic?: string
+          updated_at?: string
+        }
+        Update: {
+          capacity?: number
+          created_at?: string
+          focus_score?: number
+          host_id?: string | null
+          host_name?: string
+          id?: string
+          name?: string
+          slug?: string
+          starts_at?: string | null
+          status?: string
+          subject?: string
+          tags?: string[]
+          topic?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      study_sessions: {
+        Row: {
+          ended_at: string | null
+          focus_score: number
+          id: string
+          minutes: number
+          room_id: string | null
+          started_at: string
+          subject: string
+          topic: string
+          user_id: string
+        }
+        Insert: {
+          ended_at?: string | null
+          focus_score?: number
+          id?: string
+          minutes?: number
+          room_id?: string | null
+          started_at?: string
+          subject?: string
+          topic?: string
+          user_id: string
+        }
+        Update: {
+          ended_at?: string | null
+          focus_score?: number
+          id?: string
+          minutes?: number
+          room_id?: string | null
+          started_at?: string
+          subject?: string
+          topic?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "study_sessions_room_id_fkey"
+            columns: ["room_id"]
+            isOneToOne: false
+            referencedRelation: "rooms"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never
