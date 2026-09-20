@@ -82,18 +82,14 @@ export function AuthLayout({
 export function Field({
   label,
   type = "text",
-  placeholder,
-}: {
-  label: string;
-  type?: string;
-  placeholder: string;
-}) {
+  ...props
+}: { label: string } & React.InputHTMLAttributes<HTMLInputElement>) {
   return (
     <label className="block">
       <span className="text-[13px] font-medium text-muted-foreground">{label}</span>
       <input
         type={type}
-        placeholder={placeholder}
+        {...props}
         className="mt-1.5 w-full rounded-lg border border-border bg-card px-3.5 py-2.5 text-sm outline-none transition-all duration-200 placeholder:text-subtle focus:border-primary/70 focus:ring-2 focus:ring-primary/25"
       />
     </label>
