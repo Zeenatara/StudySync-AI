@@ -1,0 +1,4 @@
+- [ ] Wire existing study pages to real signed-in data where current Cloud tables support it; preserve the current UI.
+- [ ] Make existing account settings and navigation controls respond and persist user choices appropriately.
+- [ ] Verify public pages and signed-in flows in preview; document unavailable production integrations clearly.
+- [ ] Provide one complete, copy-ready backend implementation prompt based on the app's actual stack and remaining requirements.
